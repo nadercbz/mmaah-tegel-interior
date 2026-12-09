@@ -49,7 +49,7 @@
   .vorlage .klein img { width:100%; border-radius:12px; border:1px solid var(--linie); display:block; }
   .vorlage .klein figcaption { font-size:14px; color:var(--leise); margin-top:8px; }
   .neon { background:#14101a; color:#e8f3ff; border-radius:14px; padding:18px 20px; margin-top:14px; }
-  .neon .kr { font-size:34px; line-height:1.15; font-weight:600; color:#bfe6ff; text-shadow:0 0 6px #3a9bff, 0 0 18px #1e78ff; }
+  .neon .kr { font-size:38px; line-height:1.15; font-weight:900; color:transparent; -webkit-text-stroke:1.6px #cfeaff; text-shadow:0 0 6px #3a9bff, 0 0 18px #1e78ff; }
   .neon p { margin:8px 0 0; color:#b9c6d6; font-size:14px; }
   .raster { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px 22px; }
   .hinweis { background:var(--karte); border:1px solid var(--linie); border-left:4px solid var(--rot); border-radius:12px; padding:14px 18px; margin:0 0 26px; font-size:15px; color:var(--leise); max-width:900px; }
@@ -59,6 +59,16 @@
   .dl a:hover { border-color:var(--orange); }
   .dl .ic { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:12px; }
   .dl small { display:block; color:var(--leise); }
+  .wahl { display:flex; flex-wrap:wrap; gap:12px 22px; margin:0 0 16px; }
+  .gruppe { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .gruppe span { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--leise); margin-right:4px; }
+  .gruppe button { border:1px solid var(--linie); background:var(--karte); font:inherit; font-size:14px; padding:8px 14px; border-radius:999px; cursor:pointer; color:var(--text); }
+  .gruppe button.an { background:var(--text); border-color:var(--text); color:#fff; }
+  .aussen { position:relative; }
+  .aussen img { display:block; width:100%; border-radius:14px; border:1px solid var(--linie); }
+  .aussen img.detail { position:absolute; right:14px; top:14px; width:26%; border:3px solid #fff; box-shadow:0 6px 24px rgba(0,0,0,.35); border-radius:10px; }
+  p.klein { font-size:14px; color:var(--leise); margin:10px 0 0; }
+  @media (max-width:860px) { .aussen img.detail { position:static; width:60%; margin-top:10px; } }
   footer { color:var(--leise); font-size:13px; padding:40px 0 50px; }
   @media (max-width:860px) { .raster, .vorlage { grid-template-columns:1fr; } .schalter { margin-left:0; } }
 </style>
@@ -69,15 +79,17 @@
   <h1>Berlin Tegel · Interior<br><em>Rot</em> statt Schwarz</h1>
   <p class="unter">Änderungen vom 09.12.2026 nach Andreas' Mail: Neonschild über der Tür auf der PPT Folie, und alle schwarzen Wandflächen in Rot, auf der Folie und in allen Bildern der Interiors PDF (Opt. 06). Schieber in jedem Bild ziehen: links Schwarz, rechts Rot.</p>
   <div class="aufgabe">
-    <div><b>1 · Neonschild über der Tür</b><span>잇코 / 리안 („Eat Korean“) zweizeilig, blau leuchtend, wie auf der Folie skizziert. Ersetzt das alte 먹자 Schild über der Tür.</span></div>
+    <div><b>1 · Neonschild über der Tür</b><span>잇코 / 리안 („Eat Korean“) zweizeilig, blaue Neonröhre im Outline Stil wie in München. Ersetzt das alte 먹자 Schild über der Tür.</span></div>
     <div><b>2 · Schwarze Flächen in Rot</b><span>Auf der Folie und in allen 10 Bildern der Interiors PDF, direkt im Bild umgefärbt, ohne neues 3D Modell.</span></div>
-    <div><b>3 · Schwarz oder Rot?</b><span>Oben rechts alle Bilder gleichzeitig umschalten, um beide Varianten direkt zu vergleichen.</span></div>
+    <div><b>3 · Außenansicht neu</b><span>3D Buchstaben in Mmaah Schrift (1 cm tief) auf der Wand hinter der Scheibe, EAT KOREAN oder KOREAN STREETFOOD, dazu die Schaufensterfolien aus München Hohenzollernstraße.</span></div>
+    <div><b>4 · Schwarz oder Rot?</b><span>Oben rechts alle Bilder gleichzeitig umschalten, um beide Varianten direkt zu vergleichen.</span></div>
   </div>
 </header>
 
 <nav class="leiste">
   <div class="wrap">
     <a href="#folie">PPT Folie</a>
+    <a href="#aussen">Außenansicht</a>
     <a href="#pdf">Interiors PDF</a>
     <a href="#downloads">Downloads</a>
     <div class="schalter" role="group" aria-label="Alle Bilder umschalten">
@@ -100,7 +112,7 @@
         </figure>
         <div class="neon">
           <div class="kr">잇코<br>리안</div>
-          <p>„Eat Korean“ in Hangul, zweizeilig wie auf der Folie. Blaue Neonröhre mit Leuchten auf der Wand.</p>
+          <p>„Eat Korean“ in Hangul, zweizeilig wie auf der Folie. Blaue Neonröhre entlang der Buchstabenkontur (Outline Stil wie in den München Läden).</p>
         </div>
       </div>
       
@@ -117,6 +129,20 @@
     </div>
   </section>
 
+
+  <section id="aussen">
+    <h2>Außenansicht · 3D Buchstaben und Schaufensterfolien</h2>
+    <p class="lead">Auf der Wand hinter der zweiten Scheibe: 3D Buchstaben in der Mmaah Schrift (National 2 Black), 1 cm tief. Auf den Scheiben die Folien aus München Hohenzollernstraße: die Mitarbeiterin mit Chicken und Sprechblase 먹자! auf Scheibe 3, die Outline Texte auf Scheibe 1. Text und Farbe umschalten:</p>
+    <div class="wahl">
+      <div class="gruppe" data-g="t"><span>Text</span><button data-v="eat" class="an">EAT KOREAN</button><button data-v="street">KOREAN STREETFOOD</button></div>
+      <div class="gruppe" data-g="v"><span>Buchstaben</span><button data-v="rot_auf_schwarz" class="an">Rot auf schwarzer Wand</button><button data-v="schwarz_auf_schwarz">Schwarz auf schwarzer Wand</button><button data-v="schwarz_auf_rot">Schwarz auf roter Wand</button></div>
+    </div>
+    <div class="aussen">
+      <img id="aussenGross" src="img/aussen_eat_rot_auf_schwarz_nah.jpg" alt="Außenansicht mit 3D Buchstaben und Schaufensterfolien">
+      <img id="aussenDetail" src="img/aussen_eat_rot_auf_schwarz_detail.jpg" alt="Detail 3D Buchstaben" class="detail">
+    </div>
+    <p class="klein">Detail oben rechts: die Buchstaben auf der Wand, durch die Scheibe gesehen. Scheibe 2 (APP Motiv) und die Tür bleiben wie im Entwurf.</p>
+  </section>
   <section id="pdf">
     <h2>Interiors PDF · alle Bilder in Rot</h2>
     <p class="lead">Mmaah_study_Berlin_Tegel_06: jede Seite mit Rendering. Links das Original mit Schwarz, rechts die rote Variante.</p>
@@ -241,6 +267,7 @@
     <div class="dl">
       <a href="dateien/Mmaah_study_Berlin_Tegel_06_ROT.pdf" download><span class="ic" style="background:#B21A1E">PDF</span><span>Interiors PDF in Rot<small>Opt. 06, alle 13 Seiten, Bilder rot · 15 MB</small></span></a>
       <a href="dateien/Tegel_Aenderung_Neon_Schwarz_Rot.pptx" download><span class="ic" style="background:#D24726">PPT</span><span>Folie mit Neonschild<small>Folie 1 Schwarz, Folie 2 Rot · 4 MB</small></span></a>
+      <a href="dateien/Tegel_Aussenansicht_Varianten.zip" download><span class="ic" style="background:#1a1416">ZIP</span><span>Außenansicht, 6 Varianten<small>EAT KOREAN und KOREAN STREETFOOD, je 3 Farben · JPG</small></span></a>
     </div>
   </section>
 
@@ -253,8 +280,24 @@
     const r = f.querySelector('input');
     r.addEventListener('input', () => f.style.setProperty('--x', r.value + '%'));
   });
+  const wahl = { t:'eat', v:'rot_auf_schwarz' };
+  document.querySelectorAll('.gruppe button').forEach(b => b.addEventListener('click', () => {
+    const g = b.parentElement.dataset.g; wahl[g] = b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('an', x === b));
+    const n = wahl.t + '_' + wahl.v;
+    document.getElementById('aussenGross').src = 'img/aussen_' + n + '_nah.jpg';
+    document.getElementById('aussenDetail').src = 'img/aussen_' + n + '_detail.jpg';
+  }));
   document.querySelectorAll('.schalter button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.schalter button').forEach(x => x.classList.toggle('an', x === b));
+    const wahl = { t:'eat', v:'rot_auf_schwarz' };
+  document.querySelectorAll('.gruppe button').forEach(b => b.addEventListener('click', () => {
+    const g = b.parentElement.dataset.g; wahl[g] = b.dataset.v;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('an', x === b));
+    const n = wahl.t + '_' + wahl.v;
+    document.getElementById('aussenGross').src = 'img/aussen_' + n + '_nah.jpg';
+    document.getElementById('aussenDetail').src = 'img/aussen_' + n + '_detail.jpg';
+  }));
+  document.querySelectorAll('.schalter button').forEach(x => x.classList.toggle('an', x === b));
     alle.forEach(f => { f.querySelector('input').value = b.dataset.x; f.style.setProperty('--x', b.dataset.x + '%'); });
   }));
 </script>
