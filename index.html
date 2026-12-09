@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mmaah Tegel · Interior Rot statt Schwarz</title>
+<style>
+  :root { --bg:#f6f3ef; --karte:#fff; --linie:#e4ddd5; --text:#1a1416; --leise:#6f6466; --orange:#FF4005; --rot:#B21A1E; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:0 22px; }
+  header { padding:42px 0 18px; }
+  .marke { display:inline-block; background:var(--orange); color:#fff; font-weight:800; letter-spacing:.04em; font-size:13px; padding:5px 11px; border-radius:6px; transform:skew(-8deg); }
+  h1 { font-size:clamp(30px, 4.4vw, 52px); line-height:1.05; margin:14px 0 10px; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:var(--rot); }
+  .unter { color:var(--leise); max-width:760px; margin:0; }
+  nav.leiste { position:sticky; top:0; z-index:5; background:rgba(246,243,239,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--linie); }
+  nav.leiste .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 22px; }
+  nav a { color:var(--text); text-decoration:none; font-size:14px; padding:7px 12px; border-radius:999px; }
+  nav a:hover { background:#ece6df; }
+  .schalter { margin-left:auto; display:flex; background:#ece6df; border-radius:999px; padding:3px; }
+  .schalter button { border:0; background:transparent; font:inherit; font-size:14px; font-weight:600; padding:7px 15px; border-radius:999px; cursor:pointer; color:var(--leise); }
+  .schalter button.an { background:#fff; color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .schalter button[data-x="100"].an { color:#111; }
+  .schalter button[data-x="0"].an { color:var(--rot); }
+  section { padding:44px 0 10px; }
+  h2 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
+  .lead { color:var(--leise); margin:0 0 22px; max-width:820px; }
+  .aufgabe { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin:26px 0 6px; }
+  .aufgabe div { background:var(--karte); border:1px solid var(--linie); border-radius:14px; padding:16px 18px; }
+  .aufgabe b { display:block; margin-bottom:4px; }
+  .aufgabe span { color:var(--leise); font-size:15px; }
+  .vgl { margin:0 0 30px; }
+  .vgl .bild { position:relative; overflow:hidden; border-radius:14px; background:#ddd; border:1px solid var(--linie); user-select:none; touch-action:pan-y; }
+  .vgl img { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+  .vgl img.oben { clip-path:inset(0 calc(100% - var(--x)) 0 0); }
+  .vgl .griff { position:absolute; top:0; bottom:0; left:var(--x); width:3px; margin-left:-1.5px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.25); pointer-events:none; }
+  .vgl .griff::after { content:"‹ ›"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.3); display:grid; place-items:center; font-weight:700; font-size:18px; color:#333; letter-spacing:2px; }
+  .vgl input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; margin:0; }
+  .mk { position:absolute; top:12px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:999px; color:#fff; pointer-events:none; }
+  .mk.l { left:12px; background:rgba(17,17,17,.82); }
+  .mk.r { right:12px; background:rgba(178,26,30,.92); }
+  .vgl figcaption { margin-top:9px; font-size:15px; color:var(--leise); }
+  .vgl figcaption b { color:var(--text); }
+  .vorlage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:18px; align-items:start; }
+  .vorlage figure { margin:0; }
+  .vorlage .klein img { width:100%; border-radius:12px; border:1px solid var(--linie); display:block; }
+  .vorlage .klein figcaption { font-size:14px; color:var(--leise); margin-top:8px; }
+  .neon { background:#14101a; color:#e8f3ff; border-radius:14px; padding:18px 20px; margin-top:14px; }
+  .neon .kr { font-size:34px; line-height:1.15; font-weight:600; color:#bfe6ff; text-shadow:0 0 6px #3a9bff, 0 0 18px #1e78ff; }
+  .neon p { margin:8px 0 0; color:#b9c6d6; font-size:14px; }
+  .raster { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px 22px; }
+  .hinweis { background:var(--karte); border:1px solid var(--linie); border-left:4px solid var(--rot); border-radius:12px; padding:14px 18px; margin:0 0 26px; font-size:15px; color:var(--leise); max-width:900px; }
+  .hinweis b { color:var(--text); }
+  .dl { display:flex; flex-wrap:wrap; gap:12px; }
+  .dl a { display:flex; align-items:center; gap:12px; background:var(--karte); border:1px solid var(--linie); border-radius:14px; padding:14px 18px; text-decoration:none; color:var(--text); min-width:280px; }
+  .dl a:hover { border-color:var(--orange); }
+  .dl .ic { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:12px; }
+  .dl small { display:block; color:var(--leise); }
+  footer { color:var(--leise); font-size:13px; padding:40px 0 50px; }
+  @media (max-width:860px) { .raster, .vorlage { grid-template-columns:1fr; } .schalter { margin-left:0; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="marke">MMAAH!</span>
+  <h1>Berlin Tegel · Interior<br><em>Rot</em> statt Schwarz</h1>
+  <p class="unter">Änderungen vom 09.12.2026 nach Andreas' Mail: Neonschild über der Tür auf der PPT Folie, und alle schwarzen Wandflächen in Rot, auf der Folie und in allen Bildern der Interiors PDF (Opt. 06). Schieber in jedem Bild ziehen: links Schwarz, rechts Rot.</p>
+  <div class="aufgabe">
+    <div><b>1 · Neonschild über der Tür</b><span>잇코 / 리안 („Eat Korean“) zweizeilig, blau leuchtend, wie auf der Folie skizziert. Ersetzt das alte 먹자 Schild über der Tür.</span></div>
+    <div><b>2 · Schwarze Flächen in Rot</b><span>Auf der Folie und in allen 10 Bildern der Interiors PDF, direkt im Bild umgefärbt, ohne neues 3D Modell.</span></div>
+    <div><b>3 · Schwarz oder Rot?</b><span>Oben rechts alle Bilder gleichzeitig umschalten, um beide Varianten direkt zu vergleichen.</span></div>
+  </div>
+</header>
+
+<nav class="leiste">
+  <div class="wrap">
+    <a href="#folie">PPT Folie</a>
+    <a href="#pdf">Interiors PDF</a>
+    <a href="#downloads">Downloads</a>
+    <div class="schalter" role="group" aria-label="Alle Bilder umschalten">
+      <button data-x="100">Schwarz</button>
+      <button data-x="50" class="an">Vergleich</button>
+      <button data-x="0">Rot</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="folie">
+    <h2>PPT Folie · Neonschild und Rot</h2>
+    <p class="lead">Über der Tür hängt jetzt das koreanische Neonschild in Blau. Das Schild ist in beiden Varianten gleich, nur die Wandfarbe wechselt.</p>
+    <div class="vorlage">
+      <div>
+        <figure class="klein">
+          <img src="img/folie_original.jpg" alt="Folie vorher">
+          <figcaption>Vorher (Bild aus der PPT „Tegel Änderung final“)</figcaption>
+        </figure>
+        <div class="neon">
+          <div class="kr">잇코<br>리안</div>
+          <p>„Eat Korean“ in Hangul, zweizeilig wie auf der Folie. Blaue Neonröhre mit Leuchten auf der Wand.</p>
+        </div>
+      </div>
+      
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:1812/1102">
+    <img src="img/folie_neon_rot.jpg" alt="Folie mit Neonschild mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/folie_neon_schwarz.jpg" alt="Folie mit Neonschild mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Folie mit Neonschild">
+  </div>
+  <figcaption><b>Folie mit Neonschild</b> · links Wände schwarz, rechts Wände rot</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section id="pdf">
+    <h2>Interiors PDF · alle Bilder in Rot</h2>
+    <p class="lead">Mmaah_study_Berlin_Tegel_06: jede Seite mit Rendering. Links das Original mit Schwarz, rechts die rote Variante.</p>
+    <div class="hinweis"><b>Was rot wurde:</b> alle schwarzen Wand- und Einbauflächen, also Wände, Säulen, Blenden, Unterzüge, Türen, Sitzbanksockel und Rahmen. <b>Was schwarz bleibt:</b> die Decke (laut Folie geht es um die Wandflächen), Strahler, Lampen, Tischbeine, Bildschirme und Fensterprofile. Materialien (Seite 2) und Grundriss (Seite 3) zeigen keine Raumansicht und sind unverändert.</div>
+    <div class="raster">
+      
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/820">
+    <img src="img/s01_rot.jpg" alt="Seite 1 · Titelbild mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s01_schwarz.jpg" alt="Seite 1 · Titelbild mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 1 · Titelbild">
+  </div>
+  <figcaption><b>Seite 1 · Titelbild</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1299">
+    <img src="img/s04_rot.jpg" alt="Seite 4 · Außenansicht mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s04_schwarz.jpg" alt="Seite 4 · Außenansicht mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 4 · Außenansicht">
+  </div>
+  <figcaption><b>Seite 4 · Außenansicht</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1152">
+    <img src="img/s05_rot.jpg" alt="Seite 5 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s05_schwarz.jpg" alt="Seite 5 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 5">
+  </div>
+  <figcaption><b>Seite 5</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1312">
+    <img src="img/s06_rot.jpg" alt="Seite 6 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s06_schwarz.jpg" alt="Seite 6 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 6">
+  </div>
+  <figcaption><b>Seite 6</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1279">
+    <img src="img/s07_rot.jpg" alt="Seite 7 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s07_schwarz.jpg" alt="Seite 7 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 7">
+  </div>
+  <figcaption><b>Seite 7</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1283">
+    <img src="img/s08_rot.jpg" alt="Seite 8 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s08_schwarz.jpg" alt="Seite 8 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 8">
+  </div>
+  <figcaption><b>Seite 8</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1279">
+    <img src="img/s09_rot.jpg" alt="Seite 9 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s09_schwarz.jpg" alt="Seite 9 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 9">
+  </div>
+  <figcaption><b>Seite 9</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1280">
+    <img src="img/s10_rot.jpg" alt="Seite 10 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s10_schwarz.jpg" alt="Seite 10 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 10">
+  </div>
+  <figcaption><b>Seite 10</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1280">
+    <img src="img/s11_rot.jpg" alt="Seite 11 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s11_schwarz.jpg" alt="Seite 11 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 11">
+  </div>
+  <figcaption><b>Seite 11</b></figcaption>
+</figure>
+
+<figure class="vgl" style="--x:50%">
+  <div class="bild" style="aspect-ratio:2200/1278">
+    <img src="img/s12_rot.jpg" alt="Seite 12 mit roten Wandflächen" loading="lazy">
+    <img class="oben" src="img/s12_schwarz.jpg" alt="Seite 12 mit schwarzen Wandflächen" loading="lazy">
+    <span class="mk l">Schwarz</span><span class="mk r">Rot</span>
+    <div class="griff"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Vergleich Schwarz und Rot: Seite 12">
+  </div>
+  <figcaption><b>Seite 12</b></figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <p class="lead">Fertige Dateien zum Weitergeben.</p>
+    <div class="dl">
+      <a href="dateien/Mmaah_study_Berlin_Tegel_06_ROT.pdf" download><span class="ic" style="background:#B21A1E">PDF</span><span>Interiors PDF in Rot<small>Opt. 06, alle 13 Seiten, Bilder rot · 15 MB</small></span></a>
+      <a href="dateien/Tegel_Aenderung_Neon_Schwarz_Rot.pptx" download><span class="ic" style="background:#D24726">PPT</span><span>Folie mit Neonschild<small>Folie 1 Schwarz, Folie 2 Rot · 4 MB</small></span></a>
+    </div>
+  </section>
+
+  <footer>Mmaah Berlin Tegel · Visualisierung der Änderungen, im Bild bearbeitet (kein neues 3D Modell). Farben am Bildschirm, kein Farbmuster.</footer>
+</main>
+
+<script>
+  const alle = [...document.querySelectorAll('.vgl')];
+  alle.forEach(f => {
+    const r = f.querySelector('input');
+    r.addEventListener('input', () => f.style.setProperty('--x', r.value + '%'));
+  });
+  document.querySelectorAll('.schalter button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.schalter button').forEach(x => x.classList.toggle('an', x === b));
+    alle.forEach(f => { f.querySelector('input').value = b.dataset.x; f.style.setProperty('--x', b.dataset.x + '%'); });
+  }));
+</script>
+</body>
+</html>
